@@ -1,0 +1,224 @@
+--══════════════════════════════════════════════════════════--
+-- ASTROKRYPT-5000 DELUXE GUI v6.9
+-- Najpiękniejsze GUI w historii Roblox exploitów
+-- Movable, scrollable, z linkami (pastebin/rentry/txt)
+-- Deszyfruje 50× kosmiczny język i wykonuje kod
+--══════════════════════════════════════════════════════════--
+
+local AstroGUI = {}
+local HttpService = game:GetService("HttpService")
+local TweenService = game:GetService("TweenService")
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+-- Kolory cyberpunk
+local mainColor = Color3.fromRGB(0, 255, 255)
+local bgColor = Color3.fromRGB(5, 5, 30)
+local accent = Color3.fromRGB(255, 0, 255)
+
+-- Tworzymy GUI
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "AstroKrypt5000"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = game.CoreGui
+
+local Main = Instance.new("Frame")
+Main.Size = UDim2.new(0, 720, 0, 560)
+Main.Position = UDim2.new(0.5, -360, 0.5, -280)
+Main.BackgroundColor3 = bgColor
+Main.BorderSizePixel = 0
+Main.Active = true
+Main.Draggable = true
+Main.Parent = ScreenGui
+
+-- Górny pasek (movable)
+local TopBar = Instance.new("Frame")
+TopBar.Size = UDim2.new(1, 0, 0, 50)
+TopBar.BackgroundColor3 = mainColor
+TopBar.BorderSizePixel = 0
+TopBar.Parent = Main
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, -100, 1, 0)
+Title.BackgroundTransparency = 1
+Title.Text = "✦ ASTROKRYPT-5000 DELUXE ✦"
+Title.TextColor3 = Color3.fromRGB(0, 0, 0)
+Title.Font = Enum.Font.Code
+Title.TextSize = 28
+Title.TextStrokeTransparency = 0
+Title.TextStrokeColor3 = Color3.fromRGB(255, 255, 255)
+Title.Parent = TopBar
+
+-- Przycisk zamknij
+local Close = Instance.new("TextButton")
+Close.Size = UDim2.new(0, 40, 0, 40)
+Close.Position = UDim2.new(1, -45, 0, 5)
+Close.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+Close.Text = "X"
+Close.TextColor3 = Color3.new(1,1,1)
+Close.Font = Enum.Font.GothamBold
+Close.TextSize = 24
+Close.Parent = TopBar
+Close.MouseButton1Click:Connect(function() ScreenGui:Destroy() end)
+
+-- Pole na kod / link
+local CodeBox = Instance.new("TextBox")
+CodeBox.Size = UDim2.new(1, -40, 0, 320)
+CodeBox.Position = UDim2.new(0, 20, 0, 80)
+CodeBox.BackgroundColor3 = Color3.fromRGB(0, 0, 20)
+CodeBox.BorderColor3 = mainColor
+CodeBox.BorderSizePixel = 3
+CodeBox.TextColor3 = mainColor
+CodeBox.Font = Enum.Font.Code
+CodeBox.TextSize = 20
+CodeBox.MultiLine = true
+CodeBox.TextWrapped = true
+CodeBox.ClearTextOnFocus = false
+CodeBox.PlaceholderText = "Wklej zaszyfrowany kod ASTROKRYPT-5000\nlub link: pastebin.com/raw/xxx | rentry.co/xxx/raw | txt"
+CodeBox.TextXAlignment = Enum.TextXAlignment.Left
+CodeBox.TextYAlignment = Enum.TextYAlignment.Top
+CodeBox.Parent = Main
+
+-- Przycisk EXECUTE
+local ExecuteBtn = Instance.new("TextButton")
+ExecuteBtn.Size = UDim2.new(0, 300, 0, 70)
+ExecuteBtn.Position = UDim2.new(0.5, -150, 1, -100)
+ExecuteBtn.BackgroundColor3 = accent
+ExecuteBtn.Text = "EXECUTE ASTROKRYPT"
+ExecuteBtn.TextColor3 = Color3.new(0,0,0)
+ExecuteBtn.Font = Enum.Font.GothamBold
+ExecuteBtn.TextSize = 32
+ExecuteBtn.BorderSizePixel = 0
+ExecuteBtn.Parent = Main
+
+-- Status
+local Status = Instance.new("TextLabel")
+Status.Size = UDim2.new(1, -40, 0, 40)
+Status.Position = UDim2.new(0, 20, 1, -150)
+Status.BackgroundTransparency = 1
+Status.Text = "Gotowy do deszyfrowania..."
+Status.TextColor3 = mainColor
+Status.Font = Enum.Font.Code
+Status.TextSize = 24
+Status.TextStrokeTransparency = 0.7
+Status.Parent = Main
+
+--══════════════════════════════════════════════════════════--
+-- SILNIK DESZYFRUJĄCY (50× blok, ten sam co w HTML)
+--══════════════════════════════════════════════════════════--
+
+local GLIFY = "你好世界नमस्तेसวัสดี안녕하세요ПриветمرحباこんにちはαβγδεζηθικλμνξοπρστυφχψωΔΘΛΞΠΣΦΨΩ∇∂∆∝∑∏√∞⊕⊗⊙⋆★☆✦✧✸✹✺✻❂❈❊❋❖✪✫✬✭✮✯✰✱✲✳✴✵✶✷✸✹✺✻✼✽✾✿❀❁❃❄❅❆❇❈❉АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯกขคฅงจฉชซฌญฎฏฐฑฒณดตถทธนบปผฝพฟภมยรลวศษสหฬอฮะัาำิีึืุูเแโใไๅๆฯ฿๏๐๑๒๓๔๕๖๗๘๙ಅಆಇಈಉಊಋಌಎಏಐಒಓಔಕಖಗಘಙಚಛಜಝಞಟಠಡಢಣತಥದಧನಪಫಬಭಮಯರಲವಶಷಸಹಳ಴ಱ಴฿಺಻಼ಽೄೕೖೞೠೡೢೣ೤೥೦೧೨೩೪೫೬೭೮೯ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘQʀꜱᴛᴜᴠᴡxʏᴢ"
+
+local KLUCZ = "ASTROKRYPT5000-WARSZAWA-10-11-2025"
+local BLOK = 50
+local MAPA = {}
+
+-- Generowanie mapy (szybkie!)
+local seed = 5000
+for i = 1, #KLUCZ do seed = (seed * 31 + string.byte(KLUCZ,i)) % 4294967296 end
+
+local alfabet = "abcdefghijklmnopqrstuvwxyząćęłńóśźżABCDEFGHIJKLMNOPQRSTUVWXYZĄĆĘŁŃÓŚŹŻ0123456789 !?.,:;\"'()[]{}<>-=_+*/\\|@#$%^&~`\n\r\t"
+
+for i = 1, #alfabet do
+    local z = alfabet:sub(i,i)
+    local blok = ""
+    local t = seed
+    for j = 1, BLOK do
+        t = (t * 1664525 + 1013904223) % 4294967296
+        blok = blok .. GLIFY:sub((t % #GLIFY)+1, (t % #GLIFY)+1)
+    end
+    while MAPA[blok] do
+        t = (t * 1664525 + 1013904223) % 4294967296
+        blok = blok:sub(1,49) .. GLIFY:sub((t % #GLIFY)+1, (t % #GLIFY)+1)
+    end
+    MAPA[blok] = z
+    seed = (seed * 1664525 + 1013904223 + string.byte(z)*77) % 4294967296
+end
+
+-- Funkcja deszyfrująca
+local function astroDeszyfruj(kod)
+    if not kod:find("#5000#") then return nil, "Brak znacznika #5000#" end
+    kod = kod:gsub("^.-#5000#", ""):gsub("#END5000#.*$", "")
+    
+    local wynik = ""
+    local ki = 0
+    for i = 1, #kod, BLOK do
+        local b = kod:sub(i, i+BLOK-1)
+        if #b < BLOK then break end
+        local k = string.byte(KLUCZ, (ki % #KLUCZ)+1)
+        local o = ""
+        for j = 1, BLOK do
+            o = o .. string.char(bit32.bxor(string.byte(b,j), k))
+        end
+        wynik = wynik .. (MAPA[o] or "?")
+        ki = ki + 1
+    end
+    return wynik
+end
+
+-- Obsługa linków
+local function pobierzKodZLinku(link)
+    local success, result = pcall(function()
+        return HttpService:GetAsync(link, true)
+    end)
+    if success then
+        return result
+    else
+        return nil, "Nie udało się pobrać linku (exploit bez HttpGet?)"
+    end
+end
+
+-- Główna funkcja EXECUTE
+ExecuteBtn.MouseButton1Click:Connect(function()
+    local input = CodeBox.Text
+    
+    -- Jeśli to link
+    if input:find("http") then
+        Status.Text = "Pobieram z linku..."
+        Status.TextColor3 = Color3.fromRGB(255,255,0)
+        local kod, err = pobierzKodZLinku(input)
+        if not kod then
+            Status.Text = err
+            Status.TextColor3 = Color3.fromRGB(255,0,0)
+            return
+        end
+        input = kod
+    end
+    
+    Status.Text = "Deszyfruję kosmiczny język..."
+    Status.TextColor3 = Color3.fromRGB(0,255,255)
+    
+    local luaKod, err = astroDeszyfruj(input)
+    if not luaKod then
+        Status.Text = "BŁĄD: " .. (err or "Zły kod")
+        Status.TextColor3 = Color3.fromRGB(255,0,0)
+        return
+    end
+    
+    Status.Text = "Wykonuję kod..."
+    local funk, loadErr = loadstring(luaKod)
+    if funk then
+        spawn(function()
+            pcall(funk)
+            Status.Text = "WYKONANO!"
+            Status.TextColor3 = Color3.fromRGB(0,255,0)
+            wait(3)
+            Status.Text = "Gotowy do deszyfrowania..."
+        end)
+    else
+        Status.Text = "Błąd loadstring: " .. loadErr
+        Status.TextColor3 = Color3.fromRGB(255,0,0)
+    end
+end)
+
+-- Efekt świecenia
+spawn(function()
+    while wait(0.1) do
+        Main.BackgroundColor3 = Main.BackgroundColor3:Lerp(Color3.fromRGB(10,0,40), 0.1)
+        wait(0.1)
+        Main.BackgroundColor3 = Main.BackgroundColor3:Lerp(bgColor, 0.1)
+    end
+end)
+
+print("ASTROKRYPT-5000 DELUXE GUI ZAŁADOWANY!")
+print("Wklej kod lub link i kliknij EXECUTE")
